@@ -26,7 +26,7 @@ Cloud Run 공통(`scripts/deploy-agent.sh`): 리전 `asia-northeast3`, 메모리
 | `.github/workflows/preview-cleanup.yml` | PR이 닫히면(머지·닫기) 그 PR의 미리보기 채널 `pr-<번호>`를 지운다. 스테이징 웹 사이트의 미리보기 채널은 50개까지라, 쌓이면 새 PR의 "웹 미리보기 배포"가 실패한다. 채널이 없으면(문서만 바뀐 PR) 그냥 끝낸다. 미리보기 계정(`roles/firebasehosting.admin`)을 쓴다 |
 | `.github/workflows/deploy-staging.yml` | `main` 푸시: 설정 확인 → DB 마이그레이션 → 계정 부트스트랩 → 기본 서식 부트스트랩 → 에이전트 → 웹 → `smoke.sh` |
 | `.github/workflows/deploy-prod.yml` | `v*` 태그: 태그 커밋이 `main`에 있는지 확인한 뒤 위와 같은 순서를 운영 대상으로 |
-| `.github/workflows/keepalive.yml` | 하루 세 번(한국 09:17·17:17·01:17) 스테이징·운영 Supabase에 신입 로그인·과제 조회를 보내 무료 플랜 일시 정지를 막는다. 실패하면 알림. Actions에서 수동 실행도 가능 |
+| `.github/workflows/keepalive.yml` | 하루 세 번(한국 11:43·19:43·03:43, GitHub 예약 실행이 몰리는 정시·UTC 자정을 피함) 스테이징·운영 Supabase에 신입 로그인·과제 조회를 보내 무료 플랜 일시 정지를 막는다. 실패하면 알림. Actions에서 수동 실행도 가능 |
 | `scripts/keepalive.sh <supabase_url> <anon_key>` | 위 요청. `DEMO_PASSWORD` 필요, 아무것도 바꾸지 않는다 |
 | `scripts/deploy-agent.sh <staging\|prod> <git_sha>` | Cloud Run 배포. 비밀값은 Secret Manager 참조로만 연결 |
 | `scripts/smoke.sh <web> <agent> <supabase> <anon_key>` | 배포 후 6단계 점검. `DEMO_PASSWORD` 필요, `EXPECT_VERSION`으로 커밋 확인 |
